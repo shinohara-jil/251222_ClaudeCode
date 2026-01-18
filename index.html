@@ -245,6 +245,344 @@
             }
         }
 
+        /* Content Sections */
+        section {
+            padding: 120px 60px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-bottom: 80px;
+        }
+
+        /* Vision Section */
+        .vision {
+            background-color: #1a1a1a;
+            color: #e8e8e8;
+        }
+
+        .vision-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .vision-item {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .vision-item:nth-child(1) { animation-delay: 0.1s; }
+        .vision-item:nth-child(2) { animation-delay: 0.2s; }
+        .vision-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .vision-item h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .vision-item p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #b8b8b8;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #f5f5f5;
+        }
+
+        .services-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: 50px 40px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1a1a1a, #666);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-number {
+            font-size: 14px;
+            color: #999;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+
+        .service-link:hover {
+            gap: 15px;
+        }
+
+        .service-link::after {
+            content: '→';
+            font-size: 18px;
+        }
+
+        /* Numbers Section */
+        .numbers {
+            background-color: #e8e8e8;
+        }
+
+        .numbers-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+        }
+
+        .number-item {
+            text-align: center;
+        }
+
+        .number-value {
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1a1a1a, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .number-label {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* News Section */
+        .news {
+            background-color: #fff;
+        }
+
+        .news-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .news-item {
+            padding: 40px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .news-item:hover {
+            background-color: #fafafa;
+            padding-left: 20px;
+        }
+
+        .news-date {
+            font-size: 14px;
+            color: #999;
+            letter-spacing: 1px;
+            min-width: 120px;
+            padding-top: 5px;
+        }
+
+        .news-info {
+            flex: 1;
+        }
+
+        .news-category {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #666;
+            border: 1px solid #ddd;
+            padding: 4px 12px;
+            margin-bottom: 15px;
+        }
+
+        .news-title {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #e8e8e8;
+            padding: 80px 60px 40px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #b8b8b8;
+            max-width: 350px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            color: #999;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            color: #e8e8e8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.6;
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #e8e8e8;
+        }
+
         /* Responsive */
         @media (max-width: 1024px) {
             header {
@@ -267,6 +605,15 @@
                 left: 20px;
                 bottom: 40px;
             }
+
+            section {
+                padding: 80px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -288,6 +635,30 @@
 
             .scroll-indicator {
                 display: none;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-item {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
             }
         }
     </style>
@@ -344,6 +715,179 @@
         <div class="scroll-line"></div>
     </div>
 
+    <!-- Vision Section -->
+    <section class="vision">
+        <div class="vision-content">
+            <h2 class="section-title">OUR VISION</h2>
+            <p class="section-subtitle">
+                私たちは、人とソフトウェアの共進化を通じて、<br>
+                社会課題を解決し、より良い未来を創造します。
+            </p>
+            <div class="vision-grid">
+                <div class="vision-item">
+                    <h3>AI TECHNOLOGY</h3>
+                    <p>最先端のAI技術を研究・開発し、実社会に実装することで、人々の生活をより豊かにします。自然言語処理、画像認識、機械学習など、幅広い技術領域をカバーしています。</p>
+                </div>
+                <div class="vision-item">
+                    <h3>INNOVATION</h3>
+                    <p>常に新しい価値を創造し続けることで、業界をリードします。研究開発から事業化まで一貫して行い、社会に真にインパクトのあるソリューションを提供します。</p>
+                </div>
+                <div class="vision-item">
+                    <h3>SUSTAINABILITY</h3>
+                    <p>持続可能な社会の実現に貢献します。テクノロジーの力を活用して、環境問題や社会課題の解決に取り組み、次世代により良い世界を残します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="ai-solution">
+        <div class="services-content">
+            <h2 class="section-title">OUR SERVICES</h2>
+            <p class="section-subtitle">
+                3つの事業領域で、AI技術を活用したソリューションを提供しています。
+            </p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <h3>AI SOLUTION</h3>
+                    <p>企業の課題に合わせたカスタムAIソリューションを開発。データ分析から実装まで、一気通貫でサポートします。</p>
+                    <a href="#" class="service-link">詳しく見る</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <h3>AI SAAS</h3>
+                    <p>すぐに使えるAI SaaSプロダクトを提供。業務効率化やカスタマーサポートの品質向上を実現します。</p>
+                    <a href="#" class="service-link">詳しく見る</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <h3>AI RESEARCH</h3>
+                    <p>最先端のAI研究を推進し、論文発表や技術の社会実装を通じて、業界の発展に貢献します。</p>
+                    <a href="#" class="service-link">詳しく見る</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Numbers Section -->
+    <section class="numbers">
+        <div class="numbers-content">
+            <h2 class="section-title">BY THE NUMBERS</h2>
+            <div class="numbers-grid">
+                <div class="number-item">
+                    <div class="number-value">500+</div>
+                    <div class="number-label">CLIENTS</div>
+                </div>
+                <div class="number-item">
+                    <div class="number-value">1000+</div>
+                    <div class="number-label">PROJECTS</div>
+                </div>
+                <div class="number-item">
+                    <div class="number-value">150+</div>
+                    <div class="number-label">RESEARCHERS</div>
+                </div>
+                <div class="number-item">
+                    <div class="number-value">50+</div>
+                    <div class="number-label">PAPERS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="news-content">
+            <h2 class="section-title">LATEST NEWS</h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <div class="news-date">2026.01.15</div>
+                    <div class="news-info">
+                        <div class="news-category">PRESS RELEASE</div>
+                        <div class="news-title">新しいAI言語モデルの研究成果を発表しました</div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">2026.01.10</div>
+                    <div class="news-info">
+                        <div class="news-category">NEWS</div>
+                        <div class="news-title">大手金融機関とのAIソリューション導入事例を公開</div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">2026.01.05</div>
+                    <div class="news-info">
+                        <div class="news-category">RESEARCH</div>
+                        <div class="news-title">国際学会にて最優秀論文賞を受賞しました</div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">2025.12.28</div>
+                    <div class="news-info">
+                        <div class="news-category">PRODUCT</div>
+                        <div class="news-title">新しいAI SaaSプロダクトをリリース</div>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">2025.12.20</div>
+                    <div class="news-info">
+                        <div class="news-category">IR</div>
+                        <div class="news-title">2025年度第3四半期決算を発表しました</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">PKSHA</div>
+                    <p class="footer-description">
+                        PKSHA Technologyは、AI技術を活用したソリューションとプロダクトを提供し、人とソフトウェアの共進化を実現します。
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>COMPANY</h4>
+                    <div class="footer-links">
+                        <a href="#about">会社概要</a>
+                        <a href="#vision">ビジョン</a>
+                        <a href="#team">チーム</a>
+                        <a href="#careers">採用情報</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>BUSINESS</h4>
+                    <div class="footer-links">
+                        <a href="#ai-solution">AI Solution</a>
+                        <a href="#ai-saas">AI SaaS</a>
+                        <a href="#ai-research">AI Research</a>
+                        <a href="#case-study">導入事例</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>INFORMATION</h4>
+                    <div class="footer-links">
+                        <a href="#news">ニュース</a>
+                        <a href="#ir">IR情報</a>
+                        <a href="#contact">お問い合わせ</a>
+                        <a href="#privacy">プライバシーポリシー</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 PKSHA Technology Inc. All rights reserved.</div>
+                <div class="footer-social">
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <script>
         // Smooth scroll animation
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -376,6 +920,76 @@
             } else {
                 header.style.backgroundColor = 'rgba(232, 232, 232, 0.95)';
             }
+        });
+
+        // Scroll animations for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease-out ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Observe number items
+        document.querySelectorAll('.number-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = `all 0.6s ease-out ${index * 0.1}s`;
+            observer.observe(item);
+        });
+
+        // Observe news items
+        document.querySelectorAll('.news-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-30px)';
+            item.style.transition = `all 0.5s ease-out ${index * 0.05}s`;
+            observer.observe(item);
+        });
+
+        // Number counting animation
+        const numberItems = document.querySelectorAll('.number-value');
+        const numberObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const text = target.textContent;
+                    const number = parseInt(text.replace(/\D/g, ''));
+                    const suffix = text.replace(/[0-9]/g, '');
+
+                    let current = 0;
+                    const increment = number / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= number) {
+                            target.textContent = number + suffix;
+                            clearInterval(timer);
+                        } else {
+                            target.textContent = Math.floor(current) + suffix;
+                        }
+                    }, 30);
+
+                    numberObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        numberItems.forEach(item => {
+            numberObserver.observe(item);
         });
     </script>
 </body>
